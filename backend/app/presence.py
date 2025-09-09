@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from .models import User
 
 class ConnectionManager:
+    '''Manages WebSocket connections and user presence.'''
     def __init__(self):
         self.active: Dict[uuid.UUID, WebSocket] = {}
 
