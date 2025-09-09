@@ -14,6 +14,22 @@ Tiny demo of **presence** + **live messaging**. No auth. No history. WebSocket o
 - **Sockets:** FastAPI WebSocket  
 - **Frontend:** React (Vite), plain hooks
 
+## Quick start local backend
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cd backend
+uvicorn app.main:app --reload
+```
+
+## Quick start local frond end in anotther terminal
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+
 ## Quick start (Docker)
 ```bash
 docker compose down -v   # if you ran it before
@@ -39,3 +55,5 @@ wscat -c 'ws://localhost:8000/ws?user_id=22222222-2222-2222-2222-222222222222&na
 
 ## Try the UI
 Open **two** browser tabs at http://localhost:5173 → pick the other user → send a message.
+
+![alt text](image.png)
