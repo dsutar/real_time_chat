@@ -39,33 +39,3 @@ wscat -c 'ws://localhost:8000/ws?user_id=22222222-2222-2222-2222-222222222222&na
 
 ## Try the UI
 Open **two** browser tabs at http://localhost:5173 → pick the other user → send a message.
-
-## Minimal API
-- `GET /users/online` → `[{ id, name, online }]`
-- WS connect: `ws://.../ws?user_id=<uuid>&name=<string>`
-- Server → client presence:
-```json
-{ "type": "presence", "users": [{ "id":"...", "name":"...", "online":true }] }
-```
-- Client → server message:
-```json
-{ "type": "message", "to": "<uuid>", "text": "hello" }
-```
-- Server → client message:
-```json
-{ "type": "message", "from": "<uuid>", "text": "hello", "ts": 1730000000 }
-```
-
-## Troubleshooting
-- **role “chatuser” does not exist** → use `postgres` user, or reset volumes so compose seeds cleanly:
-  ```bash
-  docker compose down -v && docker compose up --build
-  ```
-- **Empty user list** → open **two** tabs; ensure WS connects (DevTools → Network → WS).
-
-## Repo layout
-```
-docker-compose.yml
-backend/  (FastAPI: ws, presence, models)
-frontend/ (Vite React: user list + chat window)
-```
